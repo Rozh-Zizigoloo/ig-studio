@@ -25,3 +25,7 @@
 ## README (2026-12-18)
 - README.md بازنویسی شد: معرفی نرم‌افزار، ورک‌فلو، نصب (محلی و Actions)، دسترسی‌های لازم، Secrets، جدول ورودی/خروجی ابزارها، ویژگی‌ها، محدودیت‌ها، ساختار.
 - کار بعدی: ترجمه studio.html، لوگو، تست ظاهری، انتقال docs/MODELS.md.
+
+## وضعیت Flow Studio (2026-12-18، بررسی)
+- ماژول `flowstudio/` (تحلیل پیج، پرامپت Flow، کپشن/هشتگ، شیت آمار، رودمپ) و `rules/algorithm.md` هنوز در گیت **نیستند**؛ فقط در نشست قبلی ساخته شده بودند و commit/push نشدند، پس README عمداً تغییر نکرد.
+- کار بعدی: بازسازی و push ماژول `flowstudio/` (store, ai, analytics, collect, prompts, api)، اتصال router به `reelforge/server.py`، تب رابط وب، سپس به‌روزرسانی README.
