@@ -18,6 +18,11 @@ app = FastAPI(title="IG Studio")
 STATIC = Path(__file__).parent / "static"
 
 
+@app.get("/static/theme.css")
+def theme_css():
+    return FileResponse(STATIC / "theme.css", media_type="text/css", headers={"Cache-Control": "no-cache"})
+
+
 @app.on_event("startup")
 def _startup():
     db.init()

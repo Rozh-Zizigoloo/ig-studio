@@ -1,0 +1,86 @@
+/* IG Studio · تم شخصی «Aurora Ink»: جوهری-بنفش با درخشش رز و کهربایی */
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+:root{
+  --font:"Vazirmatn","Segoe UI",Tahoma,system-ui,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;
+  --grad:linear-gradient(135deg,#ff5c93 0%,#ff9d4d 55%,#ffcf6b 100%);
+  --grad2:linear-gradient(135deg,#8b5cf6 0%,#ff4fa3 60%,#ff9d4d 100%);
+  --glow:0 0 0 1px rgba(255,92,147,.35),0 8px 32px rgba(255,92,147,.18);
+  --r:18px;
+}
+html,body{font-family:var(--font)!important;font-size:14px;line-height:1.7;
+  background:
+    radial-gradient(900px 500px at 100% -10%,rgba(139,92,246,.18),transparent 60%),
+    radial-gradient(700px 420px at 0% 0%,rgba(255,92,147,.12),transparent 55%),
+    var(--bg)!important;
+  background-attachment:fixed!important}
+::selection{background:rgba(255,92,147,.4)}
+*{scrollbar-width:thin;scrollbar-color:#392d57 transparent}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#392d57;border-radius:9px}
+
+/* ── ظرف‌ها */
+.card,.scard,.sbox{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--panel)!important;
+  border:1px solid var(--line)!important;border-radius:var(--r)!important;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px rgba(0,0,0,.25)}
+.card h3{font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--text2);font-weight:700}
+.kpi{position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad);opacity:.85}
+.kpi .v{font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ── لوگو و منوی کناری */
+.logo{background:var(--grad2)!important;color:#fff!important;font-size:13px!important;box-shadow:0 6px 20px rgba(255,79,163,.4);letter-spacing:.5px}
+.side{background:rgba(13,9,25,.72)!important;backdrop-filter:blur(14px);border-inline-end:1px solid var(--line)!important;border-right:0}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.nav{border-radius:12px!important;transition:.18s;font-weight:500}
+.nav:hover{background:rgba(255,255,255,.05)!important;color:var(--text)}
+.nav.on{background:linear-gradient(90deg,rgba(255,92,147,.16),rgba(139,92,246,.08))!important;color:#fff!important;box-shadow:none!important;border:1px solid rgba(255,92,147,.28)}
+.nav .cnt{background:var(--grad)!important;color:#fff!important}
+
+/* ── دکمه‌ها و فرم */
+.btn{border-radius:12px!important;border:1px solid var(--line2);background:rgba(255,255,255,.04)!important;transition:.18s;font-family:var(--font)}
+.btn:hover{border-color:#ff5c93!important;transform:translateY(-1px)}
+.btn.primary{background:var(--grad)!important;color:#fff!important;border:0!important;box-shadow:0 8px 24px rgba(255,92,147,.35);font-weight:700}
+.btn.good{background:linear-gradient(135deg,#10b981,#34d399)!important;color:#04221a!important;font-weight:700}
+.pill{background:rgba(255,255,255,.04)!important;backdrop-filter:blur(6px)}
+input,textarea,select{border-radius:12px!important;font-family:var(--font)!important;transition:.15s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:#ff5c93!important;box-shadow:0 0 0 3px rgba(255,92,147,.18)}
+.badge,.status,.tag{border-radius:99px}
+.bar .fl{background:var(--grad)}
+.progress>div,.sbox .pb>div{background:var(--grad)!important}
+.logs,pre,code{font-family:var(--mono)!important;direction:ltr;text-align:left}
+th{text-align:start!important;font-size:11.5px;text-transform:none;letter-spacing:0}
+
+/* ── راست‌به‌چپ */
+[dir=rtl] .nav{text-align:right}
+[dir=rtl] .nav .cnt{margin-left:0;margin-right:auto}
+[dir=rtl] .pills{margin-left:0;margin-right:auto}
+[dir=rtl] .scard .ch .rt{margin-left:0;margin-right:auto}
+[dir=rtl] .scard .chev{transform:rotate(180deg)}[dir=rtl] .scard.open .chev{transform:rotate(270deg)}
+[dir=rtl] .bar .num{text-align:left}
+[dir=rtl] .toast{right:auto;left:22px}
+[dir=rtl] .sbox::after{right:auto;left:-25px}
+[dir=rtl] .sbox::before{right:auto;left:-25px;border-left:0;border-right:8px solid var(--line2)}
+[dir=rtl] .sbox.done::before{border-right-color:var(--good);border-left-color:transparent}
+[dir=rtl] .kv{direction:rtl}
+[dir=rtl] .steps li .lb,[dir=rtl] .steps li .dt{text-align:right}
+
+/* ── بخش‌های جدید: پیج و تقویم */
+.hero{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--grad2);display:grid;place-items:center;font-size:32px;font-weight:800;color:#fff;box-shadow:0 10px 30px rgba(255,79,163,.35)}
+.stat3{display:flex;gap:26px}.stat3 b{display:block;font-size:22px;font-weight:800}.stat3 span{color:var(--text3);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{padding:4px 11px;border-radius:99px;font-size:12px;border:1px solid var(--line2);color:var(--text2);background:rgba(255,255,255,.03)}
+.chip.ok{color:#6ee7b7;border-color:#1b5c49;background:#0b2a22}.chip.no{color:#fda4af;border-color:#6b2a3a;background:#2b0f1b}
+.spark{width:100%;height:150px;display:block}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.cal .it{padding:14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.cal .it .d{font:600 12px var(--mono);color:var(--text3);direction:ltr;text-align:right}
+.cal .it .k{float:left;font-size:11px}
+.cal .it b{display:block;margin:6px 0 4px}
+.qc{margin:8px 0;padding:8px 12px;border-radius:12px;font-size:12.5px}
+.qc.ok{background:#0b2a22;border:1px solid #1b5c49;color:#6ee7b7}
+.qc.bad{background:#2b0f1b;border:1px solid #6b2a3a;color:#fda4af}
+.qc.warn{background:#2a1f0b;border:1px solid #6b4f1b;color:#fcd34d}
+details.rule{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:rgba(255,255,255,.02)}
+details.rule summary{cursor:pointer;font-weight:600}
+details.rule pre{margin-top:10px;white-space:pre-wrap;max-height:300px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.stat3{flex-wrap:wrap}}
