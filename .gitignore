@@ -30,3 +30,4 @@ assets/music/*
 .idea/
 .DS_Store
 Thumbs.db
+*.pyc

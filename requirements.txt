@@ -11,3 +11,4 @@ edge-tts>=7.0
 pyttsx3>=2.90
 playwright>=1.48
 python-dotenv>=1.0
+boto3>=1.34
