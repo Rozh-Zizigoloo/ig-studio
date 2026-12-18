@@ -77,6 +77,9 @@ def ensure_login(ctx, page, wait_s: int):
 
 
 def upload(ctx, video_path: str, caption: str) -> dict:
+    if ctx.cfg["upload"].get("method", "browser") == "api":
+        from . import api_publish
+        return api_publish.upload(ctx, video_path, caption)
     from playwright.sync_api import sync_playwright
 
     ucfg = ctx.cfg["upload"]

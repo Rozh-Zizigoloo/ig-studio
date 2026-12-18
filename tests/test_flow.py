@@ -42,7 +42,7 @@ class Flow(unittest.TestCase):
             metrics.run("main")
         dashboard.run()
         self.assertIn("2020-01-01-tea", (TMP / "README.md").read_text(encoding="utf-8"))
-        self.assertEqual(common.read_csv("data/main/posts_summary.csv")[0]["views"], "5")
+        self.assertEqual(common.read_csv("pages/main/posts_summary.csv")[0]["views"], "5")
 
     def test_qc(self):
         errors, _ = qc.check("reel", {"width": 1080, "height": 1920, "seconds": 200}, 5, "#a #b #c #d #e #f")

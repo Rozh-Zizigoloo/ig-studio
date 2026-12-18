@@ -65,6 +65,8 @@ def ask_json(system: str, prompt: str, schema: dict, fallback: Callable[[], dict
     client = _get_client()
     if client is None:
         return fallback(), "offline"
+    from . import bridge
+    system = system + bridge.rules_suffix()
 
     import anthropic
 

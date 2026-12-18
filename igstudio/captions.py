@@ -12,7 +12,7 @@ def caption_for(cfg, it):
 
 def run(pid):
     cfg = page(pid)
-    plan = {i["id"]: i for i in read_json(f"data/{pid}/calendar.json", {"items": []})["items"]}
+    plan = {i["id"]: i for i in read_json(f"pages/{pid}/calendar.json", {"items": []})["items"]}
     done = {i["id"]: i for i in queue_items(pid)}
     for f in sorted((ROOT / "inbox" / pid).glob("*")):
         if f.suffix.lower() not in (".mp4", ".jpg", ".jpeg"):

@@ -56,7 +56,7 @@ flowchart RL
 - [مدل‌های ساخت ویدیو](docs/MODELS.md)
 
 ## کار هفتگی شما
-1. `data/main/ideas.md` را باز کنید و با پرامپت‌ها ویدیو یا عکس بسازید (Google Flow یا [نوت‌بوک Colab](notebooks/colab_video.ipynb)).
+1. `pages/main/ideas.md` را باز کنید و با پرامپت‌ها ویدیو یا عکس بسازید (Google Flow یا [نوت‌بوک Colab](notebooks/colab_video.ipynb)).
 2. فایل‌ها را با همان نام در `inbox/main/` بگذارید.
 3. بعد از کنترل کیفیت، فایل و کپشن (`queue/main/`) را ببینید و در **Actions → approve** تأیید کنید.
 

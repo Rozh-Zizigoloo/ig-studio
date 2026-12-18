@@ -69,6 +69,10 @@ def init():
         cols = {r["name"] for r in c.execute("PRAGMA table_info(stages)").fetchall()}
         if "steps" not in cols:
             c.execute("ALTER TABLE stages ADD COLUMN steps TEXT")
+        rcols = {r["name"] for r in c.execute("PRAGMA table_info(reels)").fetchall()}
+        for col in ("media_id", "qc"):
+            if col not in rcols:
+                c.execute(f"ALTER TABLE reels ADD COLUMN {col} TEXT")
         # A crash/restart leaves "running" rows behind; mark them so the UI is honest.
         c.execute("UPDATE runs SET status='failed', error='interrupted (server restarted)' WHERE status='running'")
         c.execute("UPDATE stages SET status='failed' WHERE status='running'")

@@ -26,6 +26,7 @@ video:
   music_volume: 0.12
   theme: auto
 upload:
+  method: browser      # browser = مرورگر روی همین PC | api = API رسمی اینستاگرام
   auto_publish: false
   headless: false
   login_wait_seconds: 300
@@ -36,3 +37,5 @@ scheduler:
 llm:
   model: claude-opus-5-5
   effort: medium
+ig:
+  page: main            # باید با id در config/pages.yaml یکی باشد

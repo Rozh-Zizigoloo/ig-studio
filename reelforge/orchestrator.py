@@ -13,7 +13,7 @@ import time
 import traceback
 from pathlib import Path
 
-from . import config, db, events
+from . import bridge, config, db, events
 from .stages import critic, metadata, script, trends, upload, video
 
 log = logging.getLogger("reelforge")
@@ -198,8 +198,14 @@ def _run(run_id: int):
             duration=vid["duration"], video_path=vid["video_path"], thumb_path=vid["thumb_path"],
             critic_score=review["overall"], predicted_views=review["predicted_views"], status="awaiting_approval")
 
+        # 5b ─ کنترل کیفیت (ابزار ۵)
+        qc = bridge.qc_check(vid["video_path"], f"{meta['caption']} {' '.join(meta['hashtags'])}")
+        db.update("reels", {"id": reel_id}, qc=json.dumps(qc, ensure_ascii=False))
+        for w in qc["errors"] + qc["warnings"]:
+            ctx.log(f"QC: {w}", "warn")
+
         # 6 ─ Upload (or wait for approval)
-        if cfg["upload"].get("auto_publish"):
+        if cfg["upload"].get("auto_publish") and qc["ok"]:
             _do_upload(ctx, reel_id)
         else:
             ctx.stage = "upload"
@@ -240,11 +246,15 @@ def _do_upload(ctx: Ctx, reel_id: int):
             ctx.end("upload", res)
             db.update("runs", {"id": ctx.run_id}, status="published", finished=db.now())
             events.publish("run", run_id=ctx.run_id, status="published")
+            if res.get("media_id"):
+                db.update("reels", {"id": reel_id}, media_id=res["media_id"])
             ctx.log("Published to Instagram 🎉")
+            bridge.alert(f"✅ ریل منتشر شد: {reel['topic']}")
         except Exception as e:
             ctx.fail_open_steps("upload")
             db.update("reels", {"id": reel_id}, status="failed")
             ctx.log(f"Upload failed: {e}", "error")
+            bridge.alert(f"❌ انتشار ناموفق: {str(e)[:200]}")
             ctx.end("upload", {"error": str(e)}, status="failed")
             db.update("runs", {"id": ctx.run_id}, status="failed", error=f"upload: {e}"[:500])
             events.publish("run", run_id=ctx.run_id, status="failed")

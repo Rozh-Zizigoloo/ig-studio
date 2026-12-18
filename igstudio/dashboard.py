@@ -8,12 +8,12 @@ def build():
     for p in pages():
         pid = p["id"]
         q = {i["id"]: i for i in queue_items(pid)}
-        plan = read_json(f"data/{pid}/calendar.json", {"items": []})["items"]
+        plan = read_json(f"pages/{pid}/calendar.json", {"items": []})["items"]
         out.append(f"\n### پیج `{pid}`")
         for label, path in [("داده پیج", "profile.json"), ("تقویم و پرامپت", "ideas.md"),
                             ("شیت آمار", "posts_summary.csv"), ("گزارش رشد", "report.md")]:
-            exists = bool(read_text(f"data/{pid}/{path}"))
-            out.append(f"- [{'x' if exists else ' '}] " + (f"[{label}](data/{pid}/{path})" if exists else label))
+            exists = bool(read_text(f"pages/{pid}/{path}"))
+            out.append(f"- [{'x' if exists else ' '}] " + (f"[{label}](pages/{pid}/{path})" if exists else label))
         done = [i for i in q.values() if i["status"] == "published"]
         out.append(f"\n**انجام‌شده ({len(done)})**")
         out += [f"- [x] `{i['id']}`" for i in done[-15:]]

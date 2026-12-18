@@ -11,10 +11,10 @@ from pathlib import Path
 from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 
-from . import config, db, events, llm, orchestrator
+from . import bridge, config, db, events, llm, orchestrator
 from .stages import critic
 
-app = FastAPI(title="ReelForge")
+app = FastAPI(title="IG Studio")
 STATIC = Path(__file__).parent / "static"
 
 
@@ -201,6 +201,37 @@ def trends_latest():
     if not r or r["rid"] is None:
         return []
     return db.q("SELECT source, title, score, url FROM trends WHERE run_id=? ORDER BY score DESC LIMIT 25", (r["rid"],))
+
+
+# ───────── ابزارهای IG Studio: پیج، قوانین، تقویم
+
+def _read(rel: str) -> str:
+    p = config.ROOT / rel
+    return p.read_text(encoding="utf-8") if p.exists() else ""
+
+
+@app.get("/api/page")
+def page_info(force: bool = False):
+    return {**bridge.page_snapshot(force), "page": bridge.page_id(), "s3": bridge.s3_ready(),
+            "method": config.load()["upload"].get("method", "browser")}
+
+
+@app.get("/api/rules")
+def rules():
+    d = config.ROOT / "rules"
+    return [{"name": f.stem, "text": f.read_text(encoding="utf-8")} for f in sorted(d.glob("*.md"))] if d.exists() else []
+
+
+@app.get("/api/calendar")
+def calendar():
+    pid = bridge.page_id()
+    try:
+        cal = json.loads(_read(f"pages/{pid}/calendar.json") or "{}")
+    except ValueError:
+        cal = {}
+    return {"page": pid, "items": cal.get("items", []), "niche": cal.get("niche", ""),
+            "ideas_md": _read(f"pages/{pid}/ideas.md"), "report_md": _read(f"pages/{pid}/report.md"),
+            "lessons_md": _read(f"pages/{pid}/lessons.md")}
 
 
 @app.get("/api/config")

@@ -17,15 +17,15 @@ SCHEMA = """{"niche":"","audience":"","frequency_reason":"","items":[{"id":"shor
 
 def run(pid, days=14):
     cfg = page(pid)
-    old = read_json(f"data/{pid}/calendar.json", {"items": []})["items"]
+    old = read_json(f"pages/{pid}/calendar.json", {"items": []})["items"]
     today = now().date()
     ctx = {"language": cfg["language"], "brief": cfg.get("brief", ""),
-           "profile": read_json(f"data/{pid}/profile.json", {}),
-           "recent_posts": read_json(f"data/{pid}/posts.json", [])[:30],
+           "profile": read_json(f"pages/{pid}/profile.json", {}),
+           "recent_posts": read_json(f"pages/{pid}/posts.json", [])[:30],
            "used_topics": [i["topic"] for i in old][-100:]}
     res = llm.ask_json(SYSTEM, f"""Plan {days} days starting {today + timedelta(days=1)}. Do not repeat used_topics.
 Context: {json.dumps(ctx, ensure_ascii=False)}
-Rules:\n{all_rules()}\nLessons:\n{read_text(f'data/{pid}/lessons.md')}\nSchema: {SCHEMA}""", max_tokens=16000)
+Rules:\n{all_rules()}\nLessons:\n{read_text(f'pages/{pid}/lessons.md')}\nSchema: {SCHEMA}""", max_tokens=16000)
     seen = {i["id"] for i in old}
     for it in res["items"]:
         base = f"{it['date']}-{''.join(c for c in it['id'] if c.isascii() and (c.isalnum() or c=='-'))[:30]}"
@@ -34,11 +34,11 @@ Rules:\n{all_rules()}\nLessons:\n{read_text(f'data/{pid}/lessons.md')}\nSchema: 
             it["id"], n = f"{base}-{n}", n + 1
         seen.add(it["id"])
         it["publish_at"] = local_iso(it["date"], it["time"], cfg["timezone"])
-    write(f"data/{pid}/calendar.json", {**res, "items": old + res["items"]})
+    write(f"pages/{pid}/calendar.json", {**res, "items": old + res["items"]})
     md = [f"# پرامپت‌ها ({pid})", f"موضوع: {res['niche']}  \nمخاطب: {res['audience']}  \nتعداد انتشار: {res['frequency_reason']}"]
     for i in res["items"]:
         ext = "jpg" if i["kind"] == "photo" else "mp4"
         md.append(f"\n## {i['date']} {i['time']} · {i['kind']} · {i['topic']}\nفایل خروجی: `inbox/{pid}/{i['id']}.{ext}`\n\nقلاب: {i['hook']}\n\n```\n{i['prompt']}\n```\n"
                   f"Negative: {i.get('negative_prompt','')} · {i['aspect']} · {i.get('seconds','')}s"
                   + ("\n\n**استوری دستی:** استیکر را خودتان در اپ اضافه کنید." if i.get("manual_story") else ""))
-    write(f"data/{pid}/ideas.md", "\n".join(md) + "\n")
+    write(f"pages/{pid}/ideas.md", "\n".join(md) + "\n")
