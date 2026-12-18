@@ -70,7 +70,7 @@ flowchart RL
 
 **مک و لینوکس:**
 ```bash
-git clone https://github.com/<حساب-شما>/ig-studio.git
+git clone https://github.com/Rozh-Zizigoloo/ig-studio.git
 cd ig-studio
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
